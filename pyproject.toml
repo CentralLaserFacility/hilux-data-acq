@@ -1,0 +1,39 @@
+[project]
+name = "HiLUX-data-acq"
+dependencies = ["aio-pika",
+                "numpy", "pandas",
+		"scipy",
+		"gsl_rstat",
+		"websockets", "werkzeug",
+		"p4p"]
+		
+requires-python = ">=3.14"
+dynamic = ["version"]
+
+[[project.authors]]
+name = "Lee Benson"
+email = "lee.benson@stfc.ac.uk"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "coverage",
+       "ruff", "mypy", "sphinx", "sphinx-rtd-theme",
+       "scipy-stubs"]
+
+[tool.mypy]
+files = ["src/hilux_data_acq/**.py", "tests/**.py"]
+check_untyped_defs = true
+
+[tool.pytest]
+testpaths = ["tests"]
+asyncio_mode = "strict"
+
+[project.scripts]
+mock-producer = "hilux_data_acq.mock_producer.mock_data_producer:run"
+launch-rstat-worker = "hilux_data_acq.services.processor_service_launcher:launch_service"
+
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = {attr = "hilux_data_acq.__version__"}

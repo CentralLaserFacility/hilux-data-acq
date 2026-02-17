@@ -1,0 +1,9 @@
+**.egg-info/
+**~
+**/.python-version
+__pycache__/
+exports.sh
+
+/docs/build/
+**.bkp
+/docs/source/images/
