@@ -33,7 +33,6 @@ omit = ["src/hilux_data_acq/protocols/*"]
 
 
 [project.scripts]
-mock-producer = "hilux_data_acq.mock_producer.mock_data_producer:run"
 mock-ws-producer = "hilux_data_acq.mock_producer.pixels:run"
 launch-worker = "hilux_data_acq.worker:cli"
 
