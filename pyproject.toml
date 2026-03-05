@@ -5,6 +5,7 @@ dependencies = ["aio-pika",
 		"scipy",
 		"gsl_rstat",
 		"websockets", "werkzeug",
+		"pyzmq", "protobuf", "click",
 		"p4p"]
 		
 requires-python = ">=3.14"
@@ -17,19 +18,24 @@ email = "lee.benson@stfc.ac.uk"
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio", "coverage",
        "ruff", "mypy", "sphinx", "sphinx-rtd-theme",
-       "scipy-stubs"]
+       "scipy-stubs", "matplotlib"]
 
 [tool.mypy]
 files = ["src/hilux_data_acq/**.py", "tests/**.py"]
 check_untyped_defs = true
 
 [tool.pytest]
-testpaths = ["tests"]
+testpaths = ["tests/unittests", "tests/test_worker"]
 asyncio_mode = "strict"
+
+[tool.coverage.run]
+omit = ["src/hilux_data_acq/protocols/*"]
+
 
 [project.scripts]
 mock-producer = "hilux_data_acq.mock_producer.mock_data_producer:run"
-launch-rstat-worker = "hilux_data_acq.services.processor_service_launcher:launch_service"
+mock-ws-producer = "hilux_data_acq.mock_producer.pixels:run"
+launch-worker = "hilux_data_acq.worker:cli"
 
 [build-system]
 requires = ["setuptools", "setuptools-scm"]

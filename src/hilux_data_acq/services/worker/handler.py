@@ -1,7 +1,7 @@
 import logging
 from socketserver import BaseRequestHandler
 
-from .msg import Request_Parser, make_response
+from .processor_protocol import Request_Parser, make_response
 
 logfile = "/tmp/rstat-worker.log"
 logger = logging.getLogger(__name__)

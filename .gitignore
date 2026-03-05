@@ -7,3 +7,4 @@ exports.sh
 /docs/build/
 **.bkp
 /docs/source/images/
+/src/hilux_data_acq/protocols/*_pb2.py

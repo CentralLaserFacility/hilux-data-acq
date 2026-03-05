@@ -2,7 +2,7 @@ import pickle
 
 import numpy as np
 
-from hilux_data_acq.services import Processor_Service
+from hilux_data_acq.services.worker import Worker_Service
 from hilux_data_acq.processors import RStat_Processor
 
 def test_rstat_processor_service(random_array):
@@ -14,9 +14,9 @@ def test_rstat_processor_service(random_array):
 
         return block.shape == (n_rstats,)
 
-    service = Processor_Service(RStat_Processor, "mean", "rms", "n",
-                                validator=validator,
-                                n = 12)
+    service = Worker_Service(RStat_Processor, "mean", "rms", "n",
+                             validator=validator,
+                             n = 12)
 
     input_data = random_array()(20, n)
 
@@ -25,7 +25,7 @@ def test_rstat_processor_service(random_array):
         assert service.post(serialised_data)
 
 
-    output = service.get()
+    success, output = service.get()
     deserialised_output = pickle.loads(output)
     
     assert "mean" in deserialised_output

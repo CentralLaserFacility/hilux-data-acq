@@ -1,0 +1,27 @@
+edition = "2023";
+
+package hilux_data_acq;
+
+message Processor_Request {
+	enum Method {
+     		GET = 0;	  
+     		POST = 1 ;
+     		PUT = 2;
+	}   
+	    
+	Method method = 1;
+	bytes payload = 10;
+}
+
+message Processor_Response {
+	enum Status {
+     		DEFAULT = 0;
+     		OK_200 = 200;
+     		CREATED_201 = 201;
+     		BAD_REQUEST_400 = 400;
+	}
+
+	Status status = 1;
+	bytes payload = 10;
+}
+
